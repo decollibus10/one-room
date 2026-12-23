@@ -69,6 +69,8 @@ Want in early? The early-access repo is the front door:
 
 **→ [decollibus10/oneroom-early-access](https://github.com/decollibus10/oneroom-early-access)**
 
+**Home-screen widget:** the glanceable OneRoom status widget lives at [`widget/oneroom-widget.html`](widget/oneroom-widget.html) — engine room up front, the other rooms a tap away.
+
 ## How this repo is organized
 
 OneRoom is built with **ICM (Interpretable Context Methodology)**: the folder structure *is* the architecture. Every working folder carries a `CONTEXT.md` contract — inputs, process, outputs, and the check that proves it works. [`AGENTS.md`](AGENTS.md) at the root only routes; content lives on the shelves it points to. One folder, one job.

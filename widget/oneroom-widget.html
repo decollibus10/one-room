@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>OneRoom Widget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f3f5;
+  --surface:#ffffff;
+  --surface-2:#eef0f3;
+  --border:#dde1e7;
+  --text:#101318;
+  --muted:#6b7280;
+  --muted-2:#8a919e;
+  --accent:#c2410c;
+  --accent-soft:#fff1e6;
+  --green:#047857;
+  --green-bg:#d1fae5;
+  --amber:#b45309;
+  --amber-bg:#fef3c7;
+  --red:#b91c1c;
+  --engine-bg:#11141a;
+  --engine-surface:#1a1e27;
+  --engine-border:#2a2f3d;
+  --engine-text:#f3f4f6;
+  --engine-muted:#9aa3b2;
+  --radius:18px;
+  --bottom-padding:0px;
+  --color-emerald-600:#059669;
+  --color-amber-600:#d97706;
+  --color-red-600:#dc2626;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b0d10;
+    --surface:#161a21;
+    --surface-2:#1e232e;
+    --border:#262c38;
+    --text:#f3f4f6;
+    --muted:#9aa3b2;
+    --muted-2:#6b7280;
+    --accent:#fb923c;
+    --accent-soft:#2a1a0f;
+    --green:#34d399;
+    --green-bg:#064e3b;
+    --amber:#fbbf24;
+    --amber-bg:#451a03;
+    --engine-bg:#0e1015;
+    --engine-surface:#171b24;
+    --engine-border:#262c38;
+    --color-emerald-600:#34d399;
+    --color-amber-600:#fbbf24;
+    --color-red-600:#f87171;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"]{min-height:36px}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* APP VIEW */
+#app-view{max-width:980px;margin:0 auto;padding:18px 16px 32px}
+@media(min-width:720px){#app-view{padding:28px 24px 48px}}
+
+.snapshot-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.snapshot-left{display:flex;align-items:center;gap:8px;font-size:13px;line-height:18px;color:var(--muted)}
+.live-dot{width:9px;height:9px;border-radius:999px;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18);flex-shrink:0}
+.snapshot-pill{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 10px;color:var(--muted)}
+.snapshot-pill strong{color:var(--text);font-weight:700}
+
+/* Countdown hero */
+.countdown-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px 18px 16px;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:720px){.countdown-card{grid-template-columns:1.2fr .8fr;padding:22px}}
+.countdown-label{font-size:13px;line-height:18px;color:var(--muted);font-weight:600;margin:0}
+.countdown-title{font-size:28px;line-height:32px;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+@media(min-width:720px){.countdown-title{font-size:36px;line-height:38px}}
+.countdown-sub{font-size:14px;line-height:20px;color:var(--muted);margin:0;max-width:52ch}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cd-box{background:var(--surface-2);border-radius:14px;padding:10px 8px;text-align:center}
+.cd-num{font-size:26px;line-height:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd-lab{font-size:11px;line-height:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.drop-detail{background:var(--accent-soft);border-radius:14px;padding:14px}
+.drop-detail h3{margin:0;font-size:14px;line-height:20px;font-weight:700}
+.drop-detail p{margin:6px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.drop-detail ul{margin:10px 0 0;padding-left:16px;font-size:13px;line-height:19px;color:var(--text)}
+.drop-detail li::marker{color:var(--accent)}
+
+/* Engine panel */
+.engine{margin-top:16px;background:var(--engine-bg);color:var(--engine-text);border-radius:22px;padding:18px;overflow:hidden;position:relative}
+@media(min-width:720px){.engine{padding:22px}}
+.engine::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(251,146,60,.6),transparent)}
+.engine-head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start}
+.engine-title{font-size:22px;line-height:26px;font-weight:800;letter-spacing:-.02em;margin:0}
+.engine-status{font-size:15px;line-height:22px;color:#d1d5db;margin:6px 0 0;max-width:62ch}
+.engine-status strong{color:#fff}
+.asof{font-size:12px;line-height:16px;color:var(--engine-muted);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:6px 9px;white-space:nowrap}
+.gate-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;background:#064e3b;color:#a7f3d0;border:1px solid #065f46;border-radius:999px;padding:5px 9px;margin-top:10px}
+.gate-pill i{width:6px;height:6px;border-radius:999px;background:#34d399;display:block}
+
+.engine-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}
+@media(min-width:760px){.engine-grid{grid-template-columns:1fr 1fr 1fr}}
+.engine-col{background:var(--engine-surface);border:1px solid var(--engine-border);border-radius:16px;padding:14px}
+.engine-col h3{margin:0 0 10px;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#cbd5e1}
+.check-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.check-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:20px}
+.check-list li span{color:#e5e7eb}
+.check-list li small{display:block;color:var(--engine-muted);font-size:12px;line-height:16px}
+.dot-ok,.dot-warn,.dot-wait{width:20px;height:20px;border-radius:999px;display:grid;place-items:center;flex-shrink:0;margin-top:1px;font-size:12px;font-weight:800}
+.dot-ok{background:#064e3b;color:#6ee7b7}
+.dot-warn{background:#451a03;color:#fcd34d}
+.dot-wait{background:#1e293b;color:#94a3b8;border:1px solid #334155}
+.deploy-hash{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:18px;background:#0b0e14;border:1px solid #232836;border-radius:10px;padding:9px 10px;word-break:break-all;color:#fde68a}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;line-height:18px}
+.kv:last-child{border-bottom:0}
+.kv dt{color:var(--engine-muted)} .kv dd{margin:0;font-weight:600;text-align:right}
+
+/* Pools strip */
+.pools{margin-top:12px;background:var(--engine-surface);border:1px solid var(--engine-border);border-radius:16px;padding:14px}
+.pools-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.pools-head h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#cbd5e1}
+.pools-head span{font-size:12px;color:var(--engine-muted)}
+.pools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.pools-grid{grid-template-columns:repeat(4,1fr)}}
+.pool label{font-size:12px;line-height:16px;color:var(--engine-muted);display:flex;justify-content:space-between;gap:8px}
+.pool label b{color:#fff;font-weight:700}
+.pool-bar{height:8px;background:#0b0e14;border-radius:999px;overflow:hidden;margin-top:6px;border:1px solid rgba(255,255,255,.06)}
+.pool-fill{height:100%;border-radius:999px}
+.pool-note{font-size:11px;line-height:15px;color:var(--engine-muted);margin-top:5px}
+
+/* Rooms */
+.rooms-head{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin:26px 0 12px}
+.rooms-head h2{font-size:20px;line-height:24px;font-weight:800;letter-spacing:-.02em;margin:0}
+.rooms-head p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.rooms-count{font-size:13px;font-weight:700;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 10px}
+.rooms-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.rooms-grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+@media(min-width:960px){.rooms-grid{grid-template-columns:repeat(4,1fr)}}
+.room-tile{appearance:none;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;cursor:pointer;color:var(--text);width:100%}
+.room-tile:hover{border-color:#cbd5e1}
+.room-tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.room-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface-2);margin-bottom:10px;font-size:18px}
+.room-tile h3{margin:0;font-size:15px;line-height:20px;font-weight:700}
+.room-tile p{margin:4px 0 0;font-size:12px;line-height:16px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.room-tag{display:inline-block;margin-top:8px;font-size:11px;line-height:14px;font-weight:700;letter-spacing:.03em;padding:4px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.room-tag.hot{background:#fef3c7;color:#92400e}
+@media(prefers-color-scheme:dark){.room-tag.hot{background:#451a03;color:#fcd34d}}
+.room-tag.core{background:var(--green-bg);color:var(--green)}
+
+.room-detail{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr;gap:6px}
+@media(min-width:720px){.room-detail{grid-template-columns:1fr auto;align-items:center}}
+.room-detail h3{margin:0;font-size:16px;line-height:22px}
+.room-detail p{margin:0;font-size:14px;line-height:20px;color:var(--muted);max-width:64ch}
+.room-detail-meta{font-size:12px;line-height:16px;font-weight:600;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:8px 10px;white-space:nowrap}
+
+.catalog-compact{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
+.catalog-compact h3{margin:0;font-size:14px;line-height:20px;font-weight:700}
+.catalog-compact p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;line-height:16px;padding:6px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
+.footer-note{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;font-size:12px;line-height:16px;color:var(--muted)}
+.footer-note strong{color:var(--text)}
+
+/* WIDGET VIEW */
+#widget-view{display:none}
+html[data-hatch-view="widget"] #app-view{display:none}
+html[data-hatch-view="widget"] #widget-view{display:block}
+html[data-hatch-view="widget"] body{background:transparent}
+.widget{width:100%;height:100%;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2px 2px;color:var(--text);font-family:"Archivo",system-ui,sans-serif}
+html[data-hatch-view="widget"] .widget{min-height:100dvh}
+.w-top{display:flex;align-items:center;gap:7px}
+.w-dot{width:8px;height:8px;border-radius:999px;background:#10b981;flex-shrink:0;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
+.w-label{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.w-gate{margin-left:auto;font-size:11px;line-height:13px;font-weight:700;background:var(--green-bg);color:var(--green);padding:4px 7px;border-radius:999px;white-space:nowrap}
+.w-focal{font-size:30px;line-height:34px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.w-sub{font-size:13px;line-height:18px;color:var(--muted);margin:0}
+.w-status{font-size:14px;line-height:20px;font-weight:600;margin:10px 0 0}
+.w-meta{font-size:12px;line-height:16px;color:var(--muted);margin:3px 0 0}
+.w-asof{font-size:11px;line-height:14px;color:var(--muted);margin:4px 0 0;font-weight:600}
+.w-extra{margin-top:10px;border-top:1px solid var(--border);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.w-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:16px}
+.w-row span{color:var(--muted)} .w-row b{font-weight:600;text-align:right}
+.w-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.w-chip{font-size:11px;line-height:14px;padding:4px 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+
+/* Size adaptations */
+html[data-hatch-size="small"] .w-extra, html[data-hatch-size="small"] .w-chips-wrap, html[data-hatch-size="small"] .w-meta{display:none}
+html[data-hatch-size="small"] .widget{justify-content:flex-start;padding-top:6px}
+html[data-hatch-size="small"] .w-focal{font-size:26px;line-height:28px;margin:4px 0 1px}
+html[data-hatch-size="small"] .w-sub{font-size:12px;line-height:16px}
+html[data-hatch-size="small"] .w-status{font-size:12px;line-height:16px;margin-top:5px}
+html[data-hatch-size="small"] .w-asof{font-size:11px;line-height:14px;margin-top:3px}
+html[data-hatch-size="small"] .w-gate{display:none}
+html[data-hatch-size="medium"] .w-focal{font-size:30px;line-height:34px}
+html[data-hatch-size="medium"] .w-extra{display:none}
+html[data-hatch-size="large"] .w-focal{font-size:48px;line-height:52px}
+html[data-hatch-size="large"] .w-status{font-size:16px;line-height:22px}
+html[data-hatch-size="watch"] .w-extra, html[data-hatch-size="watch"] .w-gate, html[data-hatch-size="watch_round"] .w-extra, html[data-hatch-size="watch_round"] .w-gate{display:none}
+html[data-hatch-size="watch"] .w-focal, html[data-hatch-size="watch_round"] .w-focal{font-size:26px;line-height:28px}
+html[data-hatch-size="watch"], html[data-hatch-size="watch_round"]{background:#000;color:#fff}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- APP VIEW -->
+<main id="app-view">
+  <div class="snapshot-bar">
+    <div class="snapshot-left"><span class="live-dot" aria-hidden="true"></span><span><strong>Engine Room</strong> — live snapshot below</span></div>
+    <div class="snapshot-pill">Snapshot • <strong>Dec 23, 2026 — 11:44 AM ET</strong> • Not live telemetry</div>
+  </div>
+
+  <!-- ENGINE ROOM — LEAD PANEL -->
+  <section class="engine" aria-label="Engine Room">
+    <div class="engine-head">
+      <div>
+        <h2 class="engine-title">Engine Room</h2>
+        <p class="engine-status"><strong>Engine live.</strong> One room that makes OneRoom smarter — self-improve loop and job queue lead, everything readable at a glance.</p>
+        <span class="gate-pill"><i></i> Supervisor Gate — ENFORCE</span>
+      </div>
+      <div class="asof">As of Dec 23, 2026 • 11:44 AM ET<br><span style="opacity:.85">Snapshot, not a live feed</span></div>
+    </div>
+
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-top:14px">
+      <span style="font-size:13px;line-height:18px;color:#d1d5db"><strong style="color:#fff">Public drop</strong> — Dec 25, 2026 • 6:00 AM ET</span>
+      <span class="mono" style="font-size:13px;font-weight:700;color:#fde68a" data-cd-compact>— to drop</span>
+    </div>
+    <div class="engine-grid">
+      <div class="engine-col">
+        <h3>What's working</h3>
+        <ul class="check-list">
+          <li><span class="dot-ok">✓</span><span>Feeder &amp; batch worker running<small>Intake → feeder → queue → furnace / press → verify → done. Failures loop to fix area.</small></span></li>
+          <li><span class="dot-ok">✓</span><span>GPU desk running<small>Watchdog + sync following the self-improve loop.</small></span></li>
+          <li><span class="dot-ok">✓</span><span>FreeLLMAPI router up<small>Loopback on Star Forge. Free / local models handle triage, drafts, first-pass checks.</small></span></li>
+          <li><span class="dot-ok">✓</span><span>Core tests passing<small>Goals persist across restart • Local model answers in ~5s • Tab suspension works • 79.23 MiB RAM vs Chrome 236.55 MiB</small></span></li>
+        </ul>
+      </div>
+
+      <div class="engine-col">
+        <h3>What's blocked / waiting</h3>
+        <ul class="check-list">
+          <li><span class="dot-warn">!</span><span>Nothing blocking the engine core<small>The held-for-tap stack is now a log, not a gate — engine jobs auto-run under the master rule.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Google sign-in in WebView2<small>Stuck at verification — deferred by you Dec 23. Not counted as a fail.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Browser import — real run is your tap<small>Importer for Chrome / Edge / Firefox ships dark. Cookies included when you run it.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Charter gates still stop<small>Real-human sends, &gt;$10, deletes, passwords / payments — always your tap.</small></span></li>
+        </ul>
+      </div>
+
+      <div class="engine-col">
+        <h3>Latest deployment</h3>
+        <div class="deploy-hash">a1f1a85febcb652f</div>
+        <dl style="margin:8px 0 0">
+          <div class="kv"><dt>Activation</dt><dd>51</dd></div>
+          <div class="kv"><dt>Host</dt><dd>Star Forge — 127.0.0.1:8768</dd></div>
+          <div class="kv"><dt>Reach</dt><dd>Local only</dd></div>
+          <div class="kv"><dt>Fast lane</dt><dd>~2 sec</dd></div>
+          <div class="kv"><dt>Full checks</dt><dd>~15 sec</dd></div>
+          <div class="kv"><dt>Auto-deploy</dt><dd>Watcher on</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="pools" aria-label="Usage pools">
+      <div class="pools-head"><h3>Usage pools</h3><span>Snapshot Dec 23 — check Star Forge for live</span></div>
+      <div class="pools-grid">
+        <div class="pool">
+          <label><span>Rooms catalog</span><b>51 / 51</b></label>
+          <div class="pool-bar"><div class="pool-fill" style="width:100%;background:#34d399"></div></div>
+          <div class="pool-note">51 rooms in catalog • activation 51 live</div>
+        </div>
+        <div class="pool">
+          <label><span>Codex weekly</span><b>31% used</b></label>
+          <div class="pool-bar"><div class="pool-fill" style="width:31%;background:#fbbf24"></div></div>
+          <div class="pool-note">As of Dec 23, 5:55 AM ET • Ends Jan 16, 2027</div>
+        </div>
+        <div class="pool">
+          <label><span>OneRoom RAM</span><b>79 MiB</b></label>
+          <div class="pool-bar"><div class="pool-fill" style="width:33%;background:#60a5fa"></div></div>
+          <div class="pool-note">vs Chrome 236.55 MiB on same test</div>
+        </div>
+        <div class="pool">
+          <label><span>FreeLLMAPI router</span><b>UP</b></label>
+          <div class="pool-bar"><div class="pool-fill" style="width:100%;background:#34d399"></div></div>
+          <div class="pool-note">Local Ollama is the floor • Privacy Switch forces local-only</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Countdown -->
+  <section class="countdown-card" style="margin-top:16px" aria-label="Countdown to public drop">
+    <div>
+      <p class="countdown-label">OneRoom public drop</p>
+      <h1 class="countdown-title">Dec 25, 2026 — 6:00 AM ET</h1>
+      <p class="countdown-sub">The split drop: verified core goes public, everything else ships as demo. This timer is live — the engine numbers above are a dated snapshot.</p>
+      <div class="countdown-grid" role="timer" aria-live="off">
+        <div class="cd-box"><div class="cd-num" data-cd="d">—</div><div class="cd-lab">Days</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="h">—</div><div class="cd-lab">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="m">—</div><div class="cd-lab">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" data-cd="s">—</div><div class="cd-lab">Secs</div></div>
+      </div>
+      <p class="mono" style="font-size:12px;color:var(--muted);margin:10px 0 0" data-cd-full>— to drop</p>
+    </div>
+    <div class="drop-detail">
+      <h3>What ships at the drop</h3>
+      <ul>
+        <li><strong>Public:</strong> Goals, in-app model, Browser tabs + suspension, P2P file drop</li>
+        <li><strong>Demo:</strong> The rest of the 51-room catalog</li>
+        <li><strong>Rule:</strong> Local-first, no data leaves the app, subscription-less</li>
+      </ul>
+      <p>Ship gate is Dec 24 evening. Sign-in / Google verification inside WebView2 is deferred — by your call, not a blocker for the core four.</p>
+    </div>
+  </section>
+
+  <!-- OTHER ROOMS -->
+  <div class="rooms-head">
+    <div>
+      <h2>All rooms</h2>
+      <p>Tap a room for its status. Engine Room is detailed above — these are the rooms it powers.</p>
+    </div>
+    <div class="rooms-count">51 rooms in catalog</div>
+  </div>
+
+  <div class="rooms-grid" id="roomsGrid">
+    <button class="room-tile" aria-pressed="true" data-name="Goals" data-status="Core four — live" data-desc="Your goals room. Goals persist across restart (verified Dec 23). Part of the verified core going public Dec 25." data-meta="Core four • Public Dec 25">
+      <div class="room-icon">◎</div><h3>Goals</h3><p>Persist across restart. Core four, verified.</p><span class="room-tag core">Core four</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Life Game" data-status="Designed Dec 23 — Slice 1 building" data-desc="XP only from real-life actions, verified by proof or record checks. RuneScape skills + total level, empire map on top. Chapter One: Road to Volvo — ends Jan 4 clock-in." data-meta="Spec locked • Slice 1 to Codex Dec 23, 9:17 AM ET">
+      <div class="room-icon">⬢</div><h3>Life Game</h3><p>Real actions = XP. Chapter One: Road to Volvo.</p><span class="room-tag">Building</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Browser" data-status="Core four — tabs + suspension verified" data-desc="Rust / Wry browser room — idle RAM is the top priority. Tabs + suspension works. QoL pack queued: real ad blocking + 9 more, import from Chrome/Edge/Firefox, permissions (camera/mic/location always ask first)." data-meta="Core four • Public Dec 25">
+      <div class="room-icon">⬣</div><h3>Browser</h3><p>Rust/Wry, tabs + suspension. Low idle RAM.</p><span class="room-tag core">Core four</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Vault" data-status="Briefed Dec 23 — building in next batch" data-desc="1Password clone + API key vault. 1Password import first (trial ends ~Dec 24). On-device Ollama may read the vault in full while unlocked — reads are logged. Outside models never read it." data-meta="Brief BRIEF-VAULT • Next batch">
+      <div class="room-icon">⬡</div><h3>Vault</h3><p>Passwords + API keys. Local-model reads logged.</p><span class="room-tag">Next batch</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Music" data-status="Approved Dec 23 — in next batch" data-desc="P2P music + file sharing is required for OneRoom. Music streaming was approved Dec 23 at 8:22 AM and queued in the next batch alongside encrypted chat and family rooms." data-meta="P2P required • Approved Dec 23">
+      <div class="room-icon">♪</div><h3>Music</h3><p>P2P sharing. Streaming in next batch.</p><span class="room-tag">P2P</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Photos" data-status="Home media server — approved Dec 23" data-desc="Photos and home media server. Immich is live with 14,207 assets on your setup. This room is the OneRoom front-end for that library — local-first, no data leaves the app." data-meta="Immich live • 14,207 assets">
+      <div class="room-icon">▣</div><h3>Photos</h3><p>Home media server. Immich-backed library.</p><span class="room-tag">Media</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="P2P File Drop" data-status="Core four — live" data-desc="Encrypted P2P file drop. One of the four core pieces verified for the Dec 25 public drop. No server in the middle — files go peer to peer." data-meta="Core four • Public Dec 25">
+      <div class="room-icon">⇄</div><h3>File Drop</h3><p>Encrypted P2P. Core four, verified.</p><span class="room-tag core">Core four</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Privacy Switch" data-status="HIGH PRIORITY — briefed Dec 23" data-desc="Privacy Mode forces all AI local-only at the router. Obliterated local models are first-class. Includes a zero-egress readout so you can prove nothing left the machine." data-meta="BRIEF-PRIVACY-SWITCH • High priority">
+      <div class="room-icon">◐</div><h3>Privacy Switch</h3><p>Forces local-only AI. Zero-egress readout.</p><span class="room-tag hot">High priority</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="GPU Commons" data-status="HIGH PRIORITY lane — briefed Dec 23" data-desc="P2P GPU sharing room. Torrent-style credits from signed receipts. Privacy Switch overrides borrowing — if Privacy is on, you don't lend or borrow." data-meta="BRIEF-GPU-COMMONS • High priority">
+      <div class="room-icon">⬢</div><h3>GPU Commons</h3><p>P2P GPU sharing. Credits from signed receipts.</p><span class="room-tag hot">High priority</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Chat & Family" data-status="Approved Dec 23 — in next batch" data-desc="Encrypted chat + family rooms. Approved Dec 23 at 8:22 AM with music streaming, home media server, and public share link — all queued in NEXT-BATCH-CLAUDE and steered to Codex." data-meta="Encrypted • Next batch">
+      <div class="room-icon">◯</div><h3>Chat & Family</h3><p>Encrypted chat. Family rooms.</p><span class="room-tag">Next batch</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="In-App Model" data-status="Core four — answers in ~5s" data-desc="The in-app model answer is a core-four piece. Local model answers in ~5 seconds in Dec 23 tests. FreeLLMAPI routes lighter work (triage, drafts, summaries) to free/local models first." data-meta="Core four • ~5s local answer">
+      <div class="room-icon">✦</div><h3>Model</h3><p>Local answer in ~5s. FreeLLMAPI routing.</p><span class="room-tag core">Core four</span>
+    </button>
+    <button class="room-tile" aria-pressed="false" data-name="Engine Room" data-status="Live — see panel above" data-desc="The factory floor itself: intake converter, feeder, queue, furnace/press, verify, done — failures loop back. Control levers on real variables only (feeder pace, concurrency, furnace cap, model route, gate strictness, loop appetite, goal weights, Pip roam, night volume). Every change logged." data-meta="You are here • Scroll up for full panel">
+      <div class="room-icon">⚙</div><h3>Engine Room</h3><p>Self-improve loop + job queue lead.</p><span class="room-tag core">Live</span>
+    </button>
+  </div>
+
+  <div class="room-detail" id="roomDetail" aria-live="polite">
+    <div><h3 id="rdName">Goals — Core four — live</h3><p id="rdDesc">Your goals room. Goals persist across restart (verified Dec 23). Part of the verified core going public Dec 25.</p></div>
+    <div class="room-detail-meta" id="rdMeta">Core four • Public Dec 25</div>
+  </div>
+
+  <div class="catalog-compact">
+    <h3>The rest of the 51 — grouped</h3>
+    <p>Featured rooms above are 12. The other 39 sit in the catalog under these groups — all demo at the Dec 25 drop unless they're in the core four.</p>
+    <div class="chips">
+      <span class="chip">Media — Player, Library, Casting</span>
+      <span class="chip">Sharing — Public link, Drops, Commons</span>
+      <span class="chip">Automation — Jobs, Converter, Levers</span>
+      <span class="chip">System — Settings, Watchdog, Sync</span>
+      <span class="chip">Utilities — Notes, Files, Search</span>
+      <span class="chip">+ FEATURES-100 / 200 backlog rooms</span>
+    </div>
+    <p style="margin-top:10px">Full catalog count is <strong style="color:var(--text)">51 rooms</strong> as of the Dec 23 snapshot (activation 51). Roadmap order after the core four: P2P + more FEATURES rooms in parallel.</p>
+  </div>
+
+  <div class="footer-note">
+    <span><strong>OneRoom</strong> — One app, one memory, one brain. Local-first, zero telemetry, encrypted P2P.</span>
+    <span>Engine data is a snapshot — not live. Countdown is live.</span>
+  </div>
+</main>
+
+<!-- WIDGET VIEW -->
+<section id="widget-view" aria-label="OneRoom widget">
+  <div class="widget">
+    <div class="w-top">
+      <span class="w-dot"></span>
+      <span class="w-label">Engine Room</span>
+      <span class="w-gate">Gate • Enforce</span>
+    </div>
+
+    <div class="w-focal" data-cd-compact>— to drop</div>
+    <p class="w-sub">to Dec 25 drop • 6:00 AM ET • <span data-cd-full-widget>—</span></p>
+
+    <p class="w-status">Engine live — 51 rooms • Router up</p>
+    <p class="w-meta">Feeder • Batch • GPU desk running</p>
+    <p class="w-asof">As of Dec 23, 11:44 AM ET — snapshot, not live</p>
+
+    <div class="w-extra">
+      <div class="w-row"><span>Latest release</span><b class="mono" style="font-size:11px">a1f1a85febcb652f • act 51</b></div>
+      <div class="w-row"><span>Deploy</span><b>Fast ~2s • Full ~15s</b></div>
+      <div class="w-row"><span>Codex pool</span><b>31% used</b></div>
+      <div class="w-row"><span>As of</span><b>Dec 23, 11:44 AM ET — snapshot</b></div>
+      <div class="w-chips-wrap">
+        <div class="w-chips">
+          <span class="w-chip">Goals</span><span class="w-chip">Life Game</span><span class="w-chip">Browser</span><span class="w-chip">Vault</span><span class="w-chip">Music</span><span class="w-chip">Photos</span><span class="w-chip">+45 more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var TARGET = new Date('2026-12-25T06:00:00-05:00').getTime();
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    var now = Date.now();
+    var diff = TARGET - now;
+    var elsD = document.querySelectorAll('[data-cd="d"]');
+    var elsH = document.querySelectorAll('[data-cd="h"]');
+    var elsM = document.querySelectorAll('[data-cd="m"]');
+    var elsS = document.querySelectorAll('[data-cd="s"]');
+    var fullEls = document.querySelectorAll('[data-cd-full]');
+    var compactEls = document.querySelectorAll('[data-cd-compact]');
+    var fullW = document.querySelectorAll('[data-cd-full-widget]');
+    if(diff <= 0){
+      elsD.forEach(function(e){e.textContent='0'}); elsH.forEach(function(e){e.textContent='00'}); elsM.forEach(function(e){e.textContent='00'}); elsS.forEach(function(e){e.textContent='00'});
+      fullEls.forEach(function(e){e.textContent='Drop is live — Dec 25, 6:00 AM ET has passed';});
+      compactEls.forEach(function(e){e.textContent='Drop live';});
+      fullW.forEach(function(e){e.textContent='live now';});
+      return;
+    }
+    var s = Math.floor(diff/1000);
+    var d = Math.floor(s/86400); s%=86400;
+    var h = Math.floor(s/3600); s%=3600;
+    var m = Math.floor(s/60); var sec = s%60;
+    elsD.forEach(function(e){e.textContent=String(d)});
+    elsH.forEach(function(e){e.textContent=pad(h)});
+    elsM.forEach(function(e){e.textContent=pad(m)});
+    elsS.forEach(function(e){e.textContent=pad(sec)});
+    var full = d+'d '+pad(h)+'h '+pad(m)+'m '+pad(sec)+'s to drop';
+    fullEls.forEach(function(e){e.textContent=full;});
+    var compact = d>0 ? (d+'d '+pad(h)+'h '+pad(m)+'m') : (pad(h)+'h '+pad(m)+'m '+pad(sec)+'s');
+    compactEls.forEach(function(e){e.textContent=compact;});
+    fullW.forEach(function(e){e.textContent= d+' days left'; if(d===1) e.textContent='1 day left'; if(d===0) e.textContent='today';});
+  }
+  tick(); setInterval(tick,1000);
+
+  // Room tiles
+  var grid = document.getElementById('roomsGrid');
+  var rdName = document.getElementById('rdName');
+  var rdDesc = document.getElementById('rdDesc');
+  var rdMeta = document.getElementById('rdMeta');
+  if(grid){
+    grid.addEventListener('click', function(ev){
+      var btn = ev.target.closest('.room-tile'); if(!btn) return;
+      grid.querySelectorAll('.room-tile').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      if(rdName) rdName.textContent = btn.dataset.name + ' — ' + btn.dataset.status;
+      if(rdDesc) rdDesc.textContent = btn.dataset.desc;
+      if(rdMeta) rdMeta.textContent = btn.dataset.meta;
+    });
+  }
+})();
+</script>
+</body>
+</html>
