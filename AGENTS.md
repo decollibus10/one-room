@@ -13,6 +13,7 @@ You are in the OneRoom repo. This file only routes. Content lives on the shelves
 | The Dec 24 ship-gate checklist | `_shared/GATE-CHECKLIST.md` |
 | The current stage's contract | `stages/01_gate/CONTEXT.md`, `stages/02_build/CONTEXT.md`, `stages/03_drop/CONTEXT.md` |
 | A room's contract | `rooms/CONTEXT.md`, then that room's `CONTEXT.md` |
+| Shared Memory pilot | `rooms/memoryroom/CONTEXT.md` |
 | Templates for a new room or check | `_templates/` |
 | Checker scripts | `_tools/` |
 

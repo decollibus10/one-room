@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneRoom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/home.js"></script>
+</head>
+<body>
+  <main>
+    <h1>OneRoom</h1>
+    <p class="muted">Local-first tracker. Locked rooms stay closed for the public.</p>
+    <p id="home-status" class="banner" role="status" hidden></p>
+    <section class="card">
+      <h2>Locked rooms</h2>
+      <p>Real rooms that are not ready for the public yet.</p>
+      <div id="locked-rooms" class="locked-grid"></div>
+    </section>
+  </main>
+</body>
+</html>
