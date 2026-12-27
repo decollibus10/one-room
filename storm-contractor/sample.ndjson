@@ -1,0 +1,2 @@
+{"contractor_id":"crew-a","id":"sample-1","received_at":"2026-12-28T10:00:00Z","emergency":false,"name":"Example caller","phone":"201-555-0100","location":"Example Town, NJ","service":"Tree","notes":"Branch pickup, back yard."}
+{"contractor_id":"crew-a","id":"sample-2","received_at":"2026-12-28T10:15:00Z","emergency":true,"name":"Sample resident","phone":"201-555-0101","location":"Example Town, NJ","service":"Tree","notes":"Driveway blocked."}

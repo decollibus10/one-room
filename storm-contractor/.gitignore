@@ -1,0 +1,7 @@
+__pycache__/
+data/
+*.sqlite*
+*.jsonl
+*.ndjson
+!sample.ndjson
+*.csv
