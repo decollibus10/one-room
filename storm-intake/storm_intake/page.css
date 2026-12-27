@@ -1,0 +1,27 @@
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--soft:#444;--line:#767676;--go:#0b5563;--bad:#a80f0f;--badbg:#fdecec;--box:#f3f6f7}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--ink:#fff;--soft:#ccc;--line:#8c8c8c;--go:#0f7285;--bad:#ff9b9b;--badbg:#3a0d0d;--box:#141a1c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
+.sos{background:#a80f0f;color:#fff;padding:14px 16px}
+.sos p{max-width:34rem;margin:0 auto}
+.sos a{display:inline-block;color:#fff;font-weight:700;font-size:1.3rem;padding:8px 0}
+main{max-width:34rem;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.2;margin:.4rem 0}
+fieldset{border:0;margin:24px 0 0;padding:0}
+legend,.q{display:block;font-weight:700;padding:0;margin:0 0 6px}
+.q{margin-top:24px}
+.pick{display:flex;gap:12px;align-items:center;min-height:56px;margin:8px 0;padding:10px 12px;border:2px solid var(--line);border-radius:8px}
+.pick input{width:24px;height:24px;flex:none;margin:0}
+small{display:block;color:var(--soft);font-size:1rem;font-weight:400}
+input[type=text],input[type=tel],textarea{width:100%;min-height:52px;padding:12px;font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:8px}
+button,.btn{display:block;width:100%;min-height:60px;margin:20px 0 8px;padding:14px;font:inherit;font-weight:700;font-size:1.2rem;text-align:center;text-decoration:none;color:#fff;background:var(--go);border:0;border-radius:8px}
+button.alt{background:none;color:inherit;border:2px solid var(--line);font-size:1rem;min-height:48px}
+:focus-visible{outline:4px solid #e08a00;outline-offset:2px}
+.err{color:var(--bad);font-weight:700;margin:4px 0}
+.note{border-left:6px solid var(--go);background:var(--box);padding:12px;margin:16px 0}
+.note.bad{border-color:var(--bad);background:var(--badbg)}
+.note a{color:inherit}
+.ref{font-size:1.8rem;font-weight:700;letter-spacing:.05em}
+dt{font-weight:700;margin-top:10px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
+[tabindex="-1"]:focus{outline:0}
+[hidden]{display:none}
