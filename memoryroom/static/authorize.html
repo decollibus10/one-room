@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect Shared Memory</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <main>
+    <h1>Connect Shared Memory</h1>
+    <p>Paste the invite token from your invite link. This only opens your own notes.</p>
+    <p id="oauth-status" class="banner error" role="alert" hidden></p>
+    <form class="card" method="post" action="/oauth/authorize" id="oauth-form">
+      <input type="hidden" name="redirect_uri" id="redirect_uri">
+      <input type="hidden" name="state" id="state">
+      <input type="hidden" name="code_challenge" id="code_challenge">
+      <input type="hidden" name="code_challenge_method" id="code_challenge_method">
+      <label for="token">Invite token</label>
+      <input id="token" name="token" autocomplete="off" required>
+      <button type="submit">Allow this tool</button>
+    </form>
+  </main>
+  <script src="/static/authorize.js"></script>
+</body>
+</html>

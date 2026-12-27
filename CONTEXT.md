@@ -7,7 +7,7 @@ OneRoom is the public name of the Everything App (internal name: Command Center)
 ## Invariants (break one only on purpose, and write why here)
 
 1. **Subscription-less.** Open signup for anyone; no payment, card, or subscription prompt anywhere.
-2. **No data leaves the app.** Local-first storage, zero telemetry/analytics, P2P encrypted device-to-device, models local or the user's own free-tier keys. No OneRoom server holds user data.
+2. **No data leaves the app.** Local-first storage, zero telemetry/analytics, P2P encrypted device-to-device, models local or the user's own free-tier keys. No OneRoom server holds user data. Exception: the invite-only Shared Memory pilot in `rooms/memoryroom/` stores each invited pilot's notes on the pilot host so outside tools can read them. Owner data is never loaded. Public visitors stay browser-only.
 3. **Free/local models only.** FreeLLMAPI + free-usage models + local models. The router is swappable; no feature may depend on a paid model.
 4. **Low idle footprint.** Inactive tabs/rooms suspend. Idle RAM is measured against Chrome with Memory Saver on — that is the fair test.
 

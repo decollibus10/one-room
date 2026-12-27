@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Memory · OneRoom</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/room.js"></script>
+</head>
+<body>
+  <main>
+    <p><a href="/">Back to OneRoom</a></p>
+    <h1>Shared Memory</h1>
+    <p id="room-status" class="banner" role="status">Checking invite...</p>
+    <section class="card" id="room-body" hidden>
+      <p id="pilot-name" class="muted"></p>
+      <label for="search">Search notes</label>
+      <input id="search" maxlength="200" placeholder="honey rye">
+      <button type="button" id="search-go">Search</button>
+      <label for="note">Save a note</label>
+      <textarea id="note" rows="3" maxlength="2000" placeholder="A fact to remember"></textarea>
+      <button type="button" id="save-go">Save note</button>
+      <h2>Notes</h2>
+      <ul id="notes" class="notes"></ul>
+      <h2>Connect an AI tool</h2>
+      <p>Use the same invite token with the MCP URL for this host. Setup steps are in the pilot docs.</p>
+      <p>MCP URL: <code id="mcp-url"></code></p>
+    </section>
+  </main>
+</body>
+</html>

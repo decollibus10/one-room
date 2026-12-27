@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shared Memory admin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/admin.js"></script>
+</head>
+<body>
+  <main>
+    <p><a href="/">Back to OneRoom</a></p>
+    <h1>Shared Memory admin</h1>
+    <p class="muted">Owner only. This page never shows another pilot's notes.</p>
+    <p id="admin-status" class="banner" role="status" hidden></p>
+    <section class="card">
+      <label for="admin-token">Admin token</label>
+      <input id="admin-token" type="password" autocomplete="off">
+      <button type="button" id="unlock">Open admin</button>
+    </section>
+    <section class="card" id="admin-body" hidden>
+      <h2>Kill switch</h2>
+      <p>One switch re-locks Shared Memory and disables every pilot token.</p>
+      <button type="button" class="danger" id="kill-on">Lock room and disable all invites</button>
+      <button type="button" class="secondary" id="kill-off">Turn pilot access back on</button>
+      <h2>Create invite</h2>
+      <label for="pilot-name">Pilot name</label>
+      <input id="pilot-name" maxlength="80" placeholder="Alex">
+      <button type="button" id="create">Create invite link</button>
+      <p id="new-invite"></p>
+      <h2>Invites</h2>
+      <ul id="invites"></ul>
+    </section>
+  </main>
+</body>
+</html>
