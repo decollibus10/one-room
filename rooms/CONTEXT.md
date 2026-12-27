@@ -5,3 +5,4 @@ Catalog only: it points, it holds no room content. One folder per room; each roo
 | Room | Folder | State |
 |---|---|---|
 | Browser room | `rooms/browser/` | In the Christmas gate (stage 01) |
+| Storm call-back list | [`rooms/storm/`](storm/CONTEXT.md) | Offline operator intake |

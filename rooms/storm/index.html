@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Storm call-back list · OneRoom</title>
+<style>
+  body { margin: 2rem auto; padding: 0 1rem; max-width: 28rem; color: #142d36; font: 1.1rem/1.45 system-ui }
+  h1 { font-size: 1.65rem }
+  input, select, button { box-sizing: border-box; width: 100%; font: inherit; padding: .6rem; border: 1px solid; border-radius: .4rem; margin: .2rem 0 .9rem }
+  button { background: #07584e; color: white; cursor: pointer }
+  button:disabled { opacity: .55; cursor: default }
+  #done { background: #853226 }
+  #status { font-weight: bold }
+</style>
+<h1>Storm call-back list</h1>
+<p>Private intake on this device only. Nothing is sent to a contractor.
+Use a dedicated browser profile and get permission before saving a number.</p>
+<form id="intake" autocomplete="off">
+  <label>Service
+    <select id="trade" required>
+      <option value="">Choose a service</option>
+      <option>Tree</option><option>Roofing</option><option>Plumbing</option><option>HVAC</option>
+    </select>
+  </label>
+  <label>US call-back number
+    <input type="tel" id="phone" required maxlength="24" placeholder="201-555-0100">
+  </label>
+  <label>ZIP code
+    <input id="zip" inputmode="numeric" required pattern="[0-9]{5}" maxlength="5">
+  </label>
+  <button id="save" disabled>Save on this device</button>
+</form>
+<p role="status" id="status">Opening local storage…</p>
+<noscript>Enable JavaScript to use local storage. Nothing has been saved.</noscript>
+<button id="review" disabled>Review oldest request</button>
+<section id="entry" hidden>
+  <p id="details"></p>
+  <button id="done" type="button">Remove handled request</button>
+  <button id="hide" type="button">Hide details</button>
+</section>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('intake'), entry = byId('entry'), statusLine = byId('status');
+let db, currentId;
+
+function busy(value) {
+  for (const id of ['save', 'review', 'done']) byId(id).disabled = value;
+}
+
+function hideEntry() {
+  entry.hidden = true;
+  byId('details').textContent = '';
+  currentId = undefined;
+}
+byId('hide').onclick = hideEntry;
+
+function unavailable() {
+  busy(true);
+  statusLine.textContent = 'Local storage unavailable. Open the saved file in a browser with storage enabled.';
+}
+
+// Only report success after commit. A unique index arbitrates concurrent retries across tabs.
+function run(mode, action, complete) {
+  busy(true);
+  const failed = () => {
+    busy(false);
+    statusLine.textContent = 'Could not finish. Check device storage and try again.';
+  };
+  try {
+    const tx = db.transaction('pending', mode);
+    tx.onabort = () => {
+      if (tx.error?.name === 'ConstraintError') {
+        busy(false);
+        statusLine.textContent = 'Already on this list for that service and ZIP. No duplicate saved.';
+      } else failed();
+    };
+    const request = action(tx.objectStore('pending'));
+    tx.oncomplete = () => {
+      busy(false);
+      complete(request.result);
+    };
+  } catch {
+    failed();
+  }
+}
+
+form.onsubmit = event => {
+  event.preventDefault();
+  if (byId('save').disabled) return;
+  const raw = byId('phone').value.trim();
+  const phone = raw.replace(/[ ().-]/g, '').replace(/^\+?1(?=\d{10}$)/, '');
+  if (!/^\d{10}$/.test(phone)) {
+    statusLine.textContent = 'Enter a 10-digit US phone number.';
+    byId('phone').focus();
+    return;
+  }
+  const row = {phone, zip: byId('zip').value, trade: byId('trade').value};
+  run('readwrite', store => store.add(row), () => {
+    // A slow commit must not erase edits for the next caller.
+    if (raw === byId('phone').value.trim() && row.zip === byId('zip').value &&
+        row.trade === byId('trade').value) form.reset();
+    statusLine.textContent = 'Saved on this device only. Nothing was sent.';
+  });
+};
+
+byId('review').onclick = () => {
+  hideEntry();
+  run('readonly', store => store.getAll(null, 1), rows => {
+    if (!rows.length) {
+      statusLine.textContent = 'No pending requests.';
+      return;
+    }
+    const row = rows[0];
+    currentId = row.id;
+    byId('details').textContent = [row.trade, row.zip, row.phone].join(' · ');
+    entry.hidden = false;
+    statusLine.textContent = 'Oldest pending request';
+  });
+};
+
+byId('done').onclick = () => {
+  if (currentId === undefined || !confirm('Remove this request from the local list?')) return;
+  run('readwrite', store => store.delete(currentId), () => {
+    hideEntry();
+    statusLine.textContent = 'Request removed from this device.';
+  });
+};
+
+try {
+  if (location.protocol !== 'file:') throw new Error('Local files only');
+  const open = indexedDB.open('oneroom-storm-intake', 1);
+  open.onupgradeneeded = () => {
+    const store = open.result.createObjectStore('pending', {keyPath: 'id', autoIncrement: true});
+    store.createIndex('request', ['phone', 'zip', 'trade'], {unique: true});
+  };
+  open.onblocked = open.onerror = unavailable;
+  open.onsuccess = () => {
+    db = open.result;
+    db.onclose = unavailable;
+    db.onversionchange = () => { db.close(); unavailable(); };
+    statusLine.textContent = 'Ready for local intake.';
+    busy(false);
+  };
+} catch {
+  unavailable();
+}
+</script>
+</html>
