@@ -265,10 +265,10 @@ html[data-hatch-size="watch"], html[data-hatch-size="watch_round"]{background:#0
       <div class="engine-col">
         <h3>What's blocked / waiting</h3>
         <ul class="check-list">
-          <li><span class="dot-warn">!</span><span>Nothing blocking the engine core<small>The held-for-tap stack is now a log, not a gate — engine jobs auto-run under the master rule.</small></span></li>
-          <li><span class="dot-wait">•</span><span>Google sign-in in WebView2<small>Stuck at verification — deferred by you Dec 23. Not counted as a fail.</small></span></li>
-          <li><span class="dot-wait">•</span><span>Browser import — real run is your tap<small>Importer for Chrome / Edge / Firefox ships dark. Cookies included when you run it.</small></span></li>
-          <li><span class="dot-wait">•</span><span>Charter gates still stop<small>Real-human sends, &gt;$10, deletes, passwords / payments — always your tap.</small></span></li>
+          <li><span class="dot-warn">!</span><span>Nothing blocking the engine core<small>Items previously held for approval are now logged, and engine jobs run automatically under the master rule.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Google sign-in in WebView2<small>Stuck at verification — deferred on Dec 23. Not counted as a fail.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Browser import — requires user approval<small>Importer for Chrome / Edge / Firefox ships dark. Cookies included when you run it.</small></span></li>
+          <li><span class="dot-wait">•</span><span>Charter gates still stop<small>Real-human sends, &gt;$10, deletes, passwords / payments — always require user approval.</small></span></li>
         </ul>
       </div>
 
@@ -334,7 +334,7 @@ html[data-hatch-size="watch"], html[data-hatch-size="watch_round"]{background:#0
         <li><strong>Demo:</strong> The rest of the 51-room catalog</li>
         <li><strong>Rule:</strong> Local-first, no data leaves the app, subscription-less</li>
       </ul>
-      <p>Ship gate is Dec 24 evening. Sign-in / Google verification inside WebView2 is deferred — by your call, not a blocker for the core four.</p>
+      <p>Ship gate is Dec 24 evening. Sign-in / Google verification inside WebView2 is deferred — and is not a blocker for the core four.</p>
     </div>
   </section>
 
@@ -351,8 +351,8 @@ html[data-hatch-size="watch"], html[data-hatch-size="watch_round"]{background:#0
     <button class="room-tile" aria-pressed="true" data-name="Goals" data-status="Core four — live" data-desc="Your goals room. Goals persist across restart (verified Dec 23). Part of the verified core going public Dec 25." data-meta="Core four • Public Dec 25">
       <div class="room-icon">◎</div><h3>Goals</h3><p>Persist across restart. Core four, verified.</p><span class="room-tag core">Core four</span>
     </button>
-    <button class="room-tile" aria-pressed="false" data-name="Life Game" data-status="Designed Dec 23 — Slice 1 building" data-desc="XP only from real-life actions, verified by proof or record checks. RuneScape skills + total level, empire map on top. Chapter One: Road to Volvo — ends Jan 4 clock-in." data-meta="Spec locked • Slice 1 to Codex Dec 23, 9:17 AM ET">
-      <div class="room-icon">⬢</div><h3>Life Game</h3><p>Real actions = XP. Chapter One: Road to Volvo.</p><span class="room-tag">Building</span>
+    <button class="room-tile" aria-pressed="false" data-name="Life Game" data-status="Designed Dec 23 — Slice 1 building" data-desc="XP only from real-life actions, verified by proof or record checks. RuneScape skills + total level, empire map on top. Chapter One: Road to first customer." data-meta="Spec locked • Slice 1 to Codex Dec 23, 9:17 AM ET">
+      <div class="room-icon">⬢</div><h3>Life Game</h3><p>Real actions = XP. Chapter One: Road to first customer.</p><span class="room-tag">Building</span>
     </button>
     <button class="room-tile" aria-pressed="false" data-name="Browser" data-status="Core four — tabs + suspension verified" data-desc="Rust / Wry browser room — idle RAM is the top priority. Tabs + suspension works. QoL pack queued: real ad blocking + 9 more, import from Chrome/Edge/Firefox, permissions (camera/mic/location always ask first)." data-meta="Core four • Public Dec 25">
       <div class="room-icon">⬣</div><h3>Browser</h3><p>Rust/Wry, tabs + suspension. Low idle RAM.</p><span class="room-tag core">Core four</span>
@@ -363,13 +363,13 @@ html[data-hatch-size="watch"], html[data-hatch-size="watch_round"]{background:#0
     <button class="room-tile" aria-pressed="false" data-name="Music" data-status="Approved Dec 23 — in next batch" data-desc="P2P music + file sharing is required for OneRoom. Music streaming was approved Dec 23 at 8:22 AM and queued in the next batch alongside encrypted chat and family rooms." data-meta="P2P required • Approved Dec 23">
       <div class="room-icon">♪</div><h3>Music</h3><p>P2P sharing. Streaming in next batch.</p><span class="room-tag">P2P</span>
     </button>
-    <button class="room-tile" aria-pressed="false" data-name="Photos" data-status="Home media server — approved Dec 23" data-desc="Photos and home media server. Immich is live with 14,207 assets on your setup. This room is the OneRoom front-end for that library — local-first, no data leaves the app." data-meta="Immich live • 14,207 assets">
+    <button class="room-tile" aria-pressed="false" data-name="Photos" data-status="Home media server — approved Dec 23" data-desc="Photos and home media server. Immich provides the media server. This room is the OneRoom front-end for that library — local-first, no data leaves the app." data-meta="Immich live">
       <div class="room-icon">▣</div><h3>Photos</h3><p>Home media server. Immich-backed library.</p><span class="room-tag">Media</span>
     </button>
     <button class="room-tile" aria-pressed="false" data-name="P2P File Drop" data-status="Core four — live" data-desc="Encrypted P2P file drop. One of the four core pieces verified for the Dec 25 public drop. No server in the middle — files go peer to peer." data-meta="Core four • Public Dec 25">
       <div class="room-icon">⇄</div><h3>File Drop</h3><p>Encrypted P2P. Core four, verified.</p><span class="room-tag core">Core four</span>
     </button>
-    <button class="room-tile" aria-pressed="false" data-name="Privacy Switch" data-status="HIGH PRIORITY — briefed Dec 23" data-desc="Privacy Mode forces all AI local-only at the router. Obliterated local models are first-class. Includes a zero-egress readout so you can prove nothing left the machine." data-meta="BRIEF-PRIVACY-SWITCH • High priority">
+    <button class="room-tile" aria-pressed="false" data-name="Privacy Switch" data-status="HIGH PRIORITY — briefed Dec 23" data-desc="Privacy Mode forces all AI local-only at the router. Includes a zero-egress readout so you can prove nothing left the machine." data-meta="BRIEF-PRIVACY-SWITCH • High priority">
       <div class="room-icon">◐</div><h3>Privacy Switch</h3><p>Forces local-only AI. Zero-egress readout.</p><span class="room-tag hot">High priority</span>
     </button>
     <button class="room-tile" aria-pressed="false" data-name="GPU Commons" data-status="HIGH PRIORITY lane — briefed Dec 23" data-desc="P2P GPU sharing room. Torrent-style credits from signed receipts. Privacy Switch overrides borrowing — if Privacy is on, you don't lend or borrow." data-meta="BRIEF-GPU-COMMONS • High priority">

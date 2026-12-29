@@ -1,7 +1,7 @@
 # rooms/browser/CONTEXT.md — browser room contract
 
 ## Job
-One room that holds the user's web services as tabs (Gmail, Lincoln Tech, banking, socials, shopping) inside OneRoom, suspending them when idle so the app stays light.
+One room that holds the user's web services as tabs (Gmail, a school portal, banking, socials, shopping) inside OneRoom, suspending them when idle so the app stays light.
 
 ## Inputs
 - `_shared/rules.md` (privacy: no data leaves the app)
@@ -18,6 +18,6 @@ One room that holds the user's web services as tabs (Gmail, Lincoln Tech, bankin
 - An idle-RAM measurement: same tabs in OneRoom vs the same tabs in Chrome with Memory Saver ON.
 
 ## Check
-- A real service (Gmail or Lincoln Tech) loads and its login persists.
+- A real service (Gmail or a school portal) loads and its login persists.
 - Google sign-in inside WebView2 is tested explicitly — if it fails, sign-in opens in the user's normal browser and the service connects by API instead. A failed in-room login kills that service in the room, not the app.
 - The RAM numbers are written into the stage 01 gate report. No numbers, no pass.

@@ -69,7 +69,7 @@ Privacy rule (Christian, Dec 23, 2026): built-in privacy — NO user data leaves
 59. Shared family rooms via P2P invite [L]
 60. Home media server mode (stream own library at home) [L]
 
-## Tier 4 — life rooms (Christian's world first)
+## Tier 4 — personal life rooms
 61. Car room: CJD Scan Tool integration [M]
 62. Car maintenance log [S]
 63. Fuel log + cost charts [S]

@@ -14,7 +14,7 @@ ANY fail = Tier B (public drop + demo), decided that night, no 5am debate.
 - Test: "What are my goals?" answered from goal data, source = free/local.
 
 ## Check 3 — Browser room loads a service
-- [ ] Browser room opens a real service tab (Gmail or Lincoln Tech) and the page is usable.
+- [ ] Browser room opens a real service tab (Gmail or a school portal) and the page is usable.
 - [ ] Tab suspends when idle; note idle RAM vs the same tab in Chrome (feeds the drop post).
 - Test: load service, log in state persists, switch away 5 min, RAM snapshot both ways.
 
