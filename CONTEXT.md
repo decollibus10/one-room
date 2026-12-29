@@ -1,3 +1,5 @@
+> Historical notes for the earlier public version of OneRoom. For the current product, see https://1room.dev.
+
 # CONTEXT.md — OneRoom root contract
 
 ## What this is
