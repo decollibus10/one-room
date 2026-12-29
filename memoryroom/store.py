@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import errors
+from . import errors, rank
 
 MAX_TEXT = 2000
 MAX_QUERY = 200
@@ -243,7 +243,6 @@ class Store:
             limit = max(1, min(int(limit or 20), 50))
         except (TypeError, ValueError) as exc:
             raise errors.PilotError("Limit must be a number from 1 to 50.") from exc
-        words = [w for w in query.lower().split() if w]
         with self._lock:
             try:
                 rows = self._all(
@@ -253,22 +252,16 @@ class Store:
                 )
             except sqlite3.Error as exc:
                 raise errors.PilotError(errors.READ_FAIL, 500) from exc
-        hits = []
-        for row in rows:
-            hay = row["text"].lower()
-            if words and not all(word in hay for word in words):
-                continue
-            hits.append(
-                {
-                    "id": row["id"],
-                    "text": row["text"],
-                    "source": row["source"],
-                    "created_at": row["created_at"],
-                }
-            )
-            if len(hits) >= limit:
-                break
-        return hits
+        order = rank.rank(query, [row["text"] for row in rows])[:limit]
+        return [
+            {
+                "id": rows[i]["id"],
+                "text": rows[i]["text"],
+                "source": rows[i]["source"],
+                "created_at": rows[i]["created_at"],
+            }
+            for i in order
+        ]
 
     def save_oauth_code(self, token_id: str, redirect_uri: str, challenge: str) -> str:
         code = new_secret()

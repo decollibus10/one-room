@@ -16,7 +16,7 @@ TOOLS = [
             "properties": {
                 "query": {
                     "type": "string",
-                    "description": "Words to find. Leave empty to list recent notes.",
+                    "description": "A question or a few words. Best matches come first. Leave empty to list recent notes.",
                 },
                 "limit": {
                     "type": "integer",

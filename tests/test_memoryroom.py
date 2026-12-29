@@ -50,6 +50,58 @@ class Client:
             return exc.code, payload, exc.headers
 
 
+class SearchTests(unittest.TestCase):
+    """Ranking cases. All notes are invented."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.store = Store(Path(self.tmp.name) / "search.sqlite")
+        self.mine = self.store.create_pilot("Mine")["pilot_id"]
+        self.other = self.store.create_pilot("Other")["pilot_id"]
+        for text in (
+            "The ladder is kept in the garage behind the mower.",
+            "Deposits for catering orders are due two weeks ahead.",
+            "We bake sourdough on Tuesdays and rye on Fridays.",
+            "The garage door code changes every quarter.",
+            "Printer toner is reordered when one cartridge is left.",
+        ):
+            self.store.add_memory(self.mine, text, "test")
+        self.store.add_memory(self.other, "Other pilot's ladder is in the blue shed.", "test")
+
+    def tearDown(self):
+        self.store.close()
+        self.tmp.cleanup()
+
+    def texts(self, query, **kwargs):
+        return [hit["text"] for hit in self.store.search(self.mine, query, **kwargs)]
+
+    def test_a_question_finds_the_note(self):
+        self.assertIn("ladder", self.texts("Where did I put the ladder?")[0])
+
+    def test_word_endings_and_word_starts_match(self):
+        self.assertIn("Deposits", self.texts("when is the catering deposit due")[0])
+        self.assertIn("sourdough", self.texts("baking day")[0])
+        self.assertIn("cartridge", self.texts("cartr")[0])
+
+    def test_text_inside_a_word_still_matches(self):
+        self.assertIn("sourdough", self.texts("urdou")[0])
+
+    def test_nothing_related_returns_nothing(self):
+        self.assertEqual(self.texts("What is the wifi password?"), [])
+
+    def test_common_words_alone_do_not_match(self):
+        self.assertEqual(self.texts("what should we do about it"), [])
+
+    def test_other_pilot_is_never_returned(self):
+        for query in ("blue shed", "ladder", "Other pilot's ladder", ""):
+            self.assertFalse([t for t in self.texts(query) if "shed" in t], query)
+
+    def test_empty_query_lists_newest_first_and_limit_holds(self):
+        self.assertIn("toner", self.texts("")[0])
+        self.assertEqual(len(self.texts("", limit=2)), 2)
+        self.assertEqual(len(self.texts("garage", limit=1)), 1)
+
+
 class PilotTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
