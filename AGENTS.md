@@ -1,3 +1,5 @@
+> Historical notes for the earlier public version of OneRoom. For the current product, see https://1room.dev.
+
 # AGENTS.md — OneRoom entry file
 
 You are in the OneRoom repo. This file only routes. Content lives on the shelves it points to.
