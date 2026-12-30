@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "issue": "https://github.com/decollibus10/one-room/issues/9",
+  "reviewed_base": "8fbebd5939ae347a4c05d2527ad55ff6430a6442",
+  "scope": "Apache-2.0 applies only to roomie/. Extend one named test in roomie/test_harness.py. Preserve all existing assertions and permission checks.",
+  "kind": "coverage proposals",
+  "authority": "Discovery only. No agent execution, assignment, posting or account access authorized. Only a human operator may manually request or submit a contribution. No mass PRs, outreach, automated external actions, auto-merge, guaranteed acceptance, bounty or payment.",
+  "workflow": [
+    "Check open issue #9, comments, current tests and PRs for overlap. Stop if closed, duplicated, disputed or unclear.",
+    "With operator approval, manually comment once on #9 using claim_schema. One active task per contributor. No new issue.",
+    "Wait for an explicit maintainer reply on #9 naming the contributor, ID and scope before editing. Stop on scope change or withdrawal.",
+    "Run baseline and demo before and after, plus the selected verify command after editing. Use synthetic offline inputs only. No secrets, personal data, installs, spending, telemetry, external services or private systems.",
+    "Only after operator review and approval, submit one small PR referencing #9 with proof. Keep raw demo output private. If checks fail, stop."
+  ],
+  "claim_schema": {
+    "type": "object",
+    "required": [
+      "id",
+      "deliverable",
+      "verify",
+      "goal"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "enum": [
+          "R9-A",
+          "R9-B",
+          "R9-C"
+        ]
+      },
+      "deliverable": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verify": {
+        "type": "string",
+        "minLength": 1
+      },
+      "goal": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "cwd": "roomie/",
+  "python": "3.10+",
+  "suite": "python3 -B -m unittest -v test_harness",
+  "demo": "python3 -I harness.py run --allow=numbers.sort < demo.json",
+  "proof": [
+    "ID, base and patch SHAs, Python version, AI assistance disclosure",
+    "Minimal synthetic reproducer, expected vs observed, exact commands, exit codes and reviewed unittest output. Report demo match against README and replay flags only.",
+    "All checks exit 0. Full suite OK with unchanged test count, selected test OK, demo matches README."
+  ],
+  "tasks": [
+    {
+      "id": "R9-A",
+      "deliverable": "Extend Proof.test_denials. Run [ROW, ROW with key b and route paid, ROW with key c] with ALLOW and a wrapped local_sort. Assert one call using TASK.values, CLI exit 1, route_denied, local.sort, not_completed and empty receipts.",
+      "verify": "python3 -B -m unittest -v test_harness.Proof.test_denials",
+      "goal": "Ensure a late denial stops remaining work and suppresses prior receipts."
+    },
+    {
+      "id": "R9-B",
+      "deliverable": "Extend Proof.test_retry. After the existing timeout then successful retry, repeat TASK on the same engine with GRANTS. Assert first replay false, second true, equal receipts with attempts 2 and two total tool calls.",
+      "verify": "python3 -B -m unittest -v test_harness.Proof.test_retry",
+      "goal": "Preserve original retry history on replay without repeating tool work."
+    },
+    {
+      "id": "R9-C",
+      "deliverable": "Extend Proof.test_contract. Run [ROW] * 64 and [ROW] * 65 separately with ALLOW and a wrapped local_sort. Assert (exit, status, receipt count, calls) equals (0, success, 64, 1) and (1, invalid_batch, 0, 0) respectively.",
+      "verify": "python3 -B -m unittest -v test_harness.Proof.test_contract",
+      "goal": "Guard the inclusive task limit and reject overflow before execution."
+    }
+  ]
+}

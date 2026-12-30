@@ -2,6 +2,8 @@
 
 This standalone developer example runs one local mock tool on synthetic integers. It shows how a host can grant a capability, verify a result and safely replay a duplicate task. No model, account, API key, installation or network connection is needed. The OneRoom application is outside this example.
 
+[Agent and human contributions · issue #9](https://github.com/decollibus10/one-room/issues/9) · [Machine-readable test tasks](tasks.json) · Maintainer approval required before editing.
+
 ## Try it
 
 From the extracted directory with Python 3.10+ (tested on 3.12.16), run
