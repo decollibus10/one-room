@@ -1,12 +1,12 @@
 # OneRoom
 
-**Stop re-explaining your project to every AI.**
+**Our mission is to help people go from a conversation to something they can use, share or sell, with control over what their AI can do.**
 
-**[OneRoom](https://1room.dev)** is an AI coworker workspace. Text your AI coworkers from your phone or desktop. Whichever AI runs them, they share one memory of your project and ask before anything sensitive. Need code? 1room Build plans the change and sends it back for your review.
+We’re building OneRoom so you can chat with people and AI, open a mini-app called a room and keep working together. Roomie is the assistant. Shared Memory is the idea behind carrying selected project context from one conversation to the next.
 
-**[Visit 1room.dev →](https://1room.dev)** · [DM @CDeCollibus on X](https://x.com/CDeCollibus) about the founding pilot
+[Visit OneRoom](https://1room.dev) · [Try the offline Roomie example](roomie/README.md) · [Explore the Shared Memory pilot](rooms/memoryroom/README.md)
 
-> **This repository is the earlier public version of OneRoom.** The code and instructions below describe that earlier version. See [1room.dev](https://1room.dev) for the current product.
+This repository preserves the earlier public implementation. The demos below do not provide a live marketplace, payments or an operating system. Apache 2.0 covers only the standalone Roomie toolkit.
 
 ## What you can try
 
@@ -58,8 +58,8 @@ The voice-first website builder mentioned in earlier descriptions is not part of
 
 ### Learn more
 
-- [Project overview](CONTEXT.md)
-- [Give feedback](roomie/README.md)
+- [Historical project overview](CONTEXT.md)
+- [Contribute to Roomie](https://github.com/decollibus10/one-room/issues/9)
 - [License](roomie/LICENSE): Apache 2.0 applies only to the Roomie toolkit, not the rest of OneRoom.
 
 ---
