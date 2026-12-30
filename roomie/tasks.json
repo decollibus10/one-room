@@ -41,7 +41,33 @@
         "type": "string",
         "minLength": 1
       }
-    }
+    },
+    "oneOf": [
+      {
+        "const": {
+          "id": "R9-A",
+          "deliverable": "Extend Proof.test_denials. Run [ROW, ROW with key b and route paid, ROW with key c] with ALLOW and a wrapped local_sort. Assert one call using TASK.values, CLI exit 1, route_denied, local.sort, not_completed and empty receipts.",
+          "verify": "python3 -B -m unittest -v test_harness.Proof.test_denials",
+          "goal": "Ensure a late denial stops remaining work and suppresses prior receipts."
+        }
+      },
+      {
+        "const": {
+          "id": "R9-B",
+          "deliverable": "Extend Proof.test_retry. After the existing timeout then successful retry, repeat TASK on the same engine with GRANTS. Assert first replay false, second true, equal receipts with attempts 2 and two total tool calls.",
+          "verify": "python3 -B -m unittest -v test_harness.Proof.test_retry",
+          "goal": "Preserve original retry history on replay without repeating tool work."
+        }
+      },
+      {
+        "const": {
+          "id": "R9-C",
+          "deliverable": "Extend Proof.test_contract. Run [ROW] * 64 and [ROW] * 65 separately with ALLOW and a wrapped local_sort. Assert (exit, status, receipt count, calls) equals (0, success, 64, 1) and (1, invalid_batch, 0, 0) respectively.",
+          "verify": "python3 -B -m unittest -v test_harness.Proof.test_contract",
+          "goal": "Guard the inclusive task limit and reject overflow before execution."
+        }
+      }
+    ]
   },
   "cwd": "roomie/",
   "python": "3.10+",
