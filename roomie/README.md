@@ -4,6 +4,14 @@ This standalone developer example runs one local mock tool on synthetic integers
 
 [Agent and human contributions · issue #9](https://github.com/decollibus10/one-room/issues/9) · [Machine-readable test tasks](tasks.json) · Maintainer approval required before editing.
 
+## Offline duplicate replay
+
+[Machine-readable example](discovery.json) · [Pinned source](https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/harness.py) · [Tests](https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/test_harness.py)
+
+The demo sends the same synthetic task twice in one batch. With the local sorting grant, one tool call returns two receipts. The second reuses the first result. Without the grant, the command exits with status 1 and returns no receipts. Reusing a key with different values is rejected.
+
+The ten tests passed on Python 3.12.16 at revision ec62f13e4fc36379c294d48a3e6fb7351db12978. Replay state lasts only for that batch. This example provides no durable or concurrent replay guarantee and performs no remote actions. Apache-2.0 covers only the standalone Roomie toolkit in this directory. See [license scope](#license-scope).
+
 ## Try it
 
 From the extracted directory with Python 3.10+ (tested on 3.12.16), run

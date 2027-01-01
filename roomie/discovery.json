@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "roomie.local-sort-replay",
+  "title": "Roomie offline agent tool replay",
+  "description": "Verify duplicate task handling and permission checks with one local integer sorting tool.",
+  "version": "0.1.0-rc1",
+  "status": "offline_example",
+  "source_revision": "ec62f13e4fc36379c294d48a3e6fb7351db12978",
+  "source": "https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/harness.py",
+  "tests": "https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/test_harness.py",
+  "fixture": "https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/demo.json",
+  "guide": "https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/README.md",
+  "license": {
+    "id": "Apache-2.0",
+    "scope": "Standalone roomie/ toolkit only",
+    "url": "https://github.com/decollibus10/one-room/blob/ec62f13e4fc36379c294d48a3e6fb7351db12978/roomie/LICENSE"
+  },
+  "runtime": "Python 3.10+ standard library",
+  "working_directory": "roomie/",
+  "commands": {
+    "demo": "python3 -I harness.py run --allow=numbers.sort < demo.json",
+    "denial": "python3 -I harness.py run < demo.json",
+    "test": "python3 -B -m unittest -v test_harness"
+  },
+  "expected": {
+    "demo": {
+      "exit": 0,
+      "tool_calls": 1,
+      "results": [
+        [
+          -1,
+          2,
+          7,
+          7
+        ],
+        [
+          -1,
+          2,
+          7,
+          7
+        ]
+      ],
+      "replay": [
+        false,
+        true
+      ]
+    },
+    "denial": {
+      "exit": 1,
+      "status": "permission_denied",
+      "receipts": []
+    },
+    "tests_passed": 10
+  },
+  "limitations": [
+    "Synthetic local inputs only",
+    "In-memory replay within a single batch",
+    "No cross-process persistence, concurrent execution guarantee, remote action or hosted service"
+  ],
+  "authority": "Documentation only. No execution or external action authorized."
+}
