@@ -1,0 +1,10 @@
+{
+  "title": "Operations",
+  "group": "Tools",
+  "order": 78,
+  "hint": "See fleet work and what needs your decision.",
+  "fields": [],
+  "module": true,
+  "nolist": true,
+  "readonly": true
+}
