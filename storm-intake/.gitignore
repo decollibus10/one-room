@@ -1,0 +1,6 @@
+# Homeowner details never go into git.
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
